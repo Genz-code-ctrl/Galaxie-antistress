@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><body style="margin:0;overflow:hidden;background:#000"><canvas id="c"></canvas><script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let cx=c.width/2,cy=c.height/2,stars=Array.from({length:450},()=>({a:Math.random()*6.28,r:Math.random()*Math.max(cx,cy),s:Math.random()*2+1,v:Math.random()*.02+.005,h:Math.random()*360}));
+c.onpointermove=e=>{cx=e.clientX;cy=e.clientY};
+function loop(){ctx.fillStyle='rgba(0,0,0,0.12)';ctx.fillRect(0,0,c.width,c.height);
+stars.forEach(p=>{p.a+=p.v;p.h=(p.h+1)%360;let x=cx+Math.cos(p.a)*p.r,y=cy+Math.sin(p.a)*p.r*0.65;
+ctx.fillStyle=`hsl(${p.h},100%,65%)`;ctx.beginPath();ctx.arc(x,y,p.s,0,7);ctx.fill()});
+requestAnimationFrame(loop)}loop();
+</script></body></html>
